@@ -35,7 +35,7 @@ WORKDIR /work
 COPY fedora.pub /
 RUN gpg --import /fedora.pub
 
-ARG FEDORA_ISO_MIRROR=https://dl.fedoraproject.org/pub/fedora/linux
+ARG FEDORA_ISO_MIRROR=https://download.fedoraproject.org/pub/fedora/linux
 ARG FEDORA_ISO_ARCHIVE=https://archives.fedoraproject.org/pub/archive/fedora/linux
 ARG FEDORA_VERSION
 ARG FEDORA_MAJOR
