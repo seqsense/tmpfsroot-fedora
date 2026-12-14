@@ -1,6 +1,7 @@
 # syntax = docker/dockerfile:1
 ARG FEDORA_MAJOR
 FROM fedora:${FEDORA_MAJOR}
+ARG FEDORA_MAJOR
 
 RUN --mount=type=cache,target=/var/cache/dnf \
   dnf install -y --repo fedora --repo updates \
@@ -9,7 +10,11 @@ RUN --mount=type=cache,target=/var/cache/dnf \
     findutils \
     make \
   && dnf clean all \
-  && rm /etc/yum.repos.d/*.repo
+  && if [ ${FEDORA_MAJOR} -ge 45 ]; then \
+    rm /usr/share/dnf5/repos.d/*.repo; \
+  else \
+    rm /etc/yum.repos.d/*.repo; \
+  fi
 
 # Add docker-ce RPM repository:
 #   - Fedora <  41: dnf config-manager --add-repo URL
@@ -24,7 +29,6 @@ RUN sed '/fastestmirror=/d' -i /etc/yum.repos.d/fedora.repo
 
 VOLUME /var/cache/dnf
 
-ARG FEDORA_MAJOR
 ENV FEDORA_MAJOR=${FEDORA_MAJOR}
 
 VOLUME /work
